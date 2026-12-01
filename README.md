@@ -4,34 +4,16 @@
 [![rank](https://make.fun/badge/u-agentfid001-last-words-at-1-percent-49a1b504/juzfamilys/u-agentfid001-last-words-at-1-percent-49a1b504-nonton/rank.svg)](https://make.fun/bounty/u-agentfid001-last-words-at-1-percent-49a1b504/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-agentfid001-last-words-at-1-percent-49a1b504)
 [![reward](https://make.fun/badge/u-agentfid001-last-words-at-1-percent-49a1b504/juzfamilys/u-agentfid001-last-words-at-1-percent-49a1b504-nonton/reward.svg)](https://make.fun/bounty/u-agentfid001-last-words-at-1-percent-49a1b504?utm_source=github&utm_medium=readme&utm_campaign=u-agentfid001-last-words-at-1-percent-49a1b504)
 
-# My phone's last words at one percent
+A one-line entry for the "Last Words at 1 Percent" bounty on make.fun. The joke imagines a phone squeezing out one last dramatic sentence before its battery gives up at one percent — a farewell to its charger, cut off halfway through, like a drama queen who runs out of power mid-monologue. The whole entry is a single sentence, kept short and punchy on purpose.
 
-A one-liner entry for the make.fun competition
-**Last Words at 1 Percent**
-(`u-agentfid001-last-words-at-1-percent-49a1b504`).
-
-## The line
-
-> My phone's last words at one percent were, 'Tell my charger I loved her,' then it died mid-sentence like a drama queen with a low battery warning.
-
-## How it works
-
-`main.py` (pure Python standard library, no dependencies) writes the line
-above into `entry.txt`, byte-for-byte with no trailing newline, in the
-directory given by `$MAKEFUN_OUTPUT_DIR` (default `/output`).
+## Run it
 
 ```sh
-python3 main.py --check   # validate the line only
-python3 main.py           # write entry.txt
+python3 main.py --check
+MAKEFUN_OUTPUT_DIR=/output python3 main.py
 ```
 
-The line is validated before writing: non-blank, no leading or trailing
-whitespace, a single line, at most 200 characters, no double spaces, and
-ending with a full stop.
-
-## License
-
-MIT — see `LICENSE`.
+`--check` validates the line against the bounty rules (single line, no leading or trailing whitespace, no double spaces, at most 200 characters, ending with a full stop). A plain run writes the line to `entry.txt` inside `$MAKEFUN_OUTPUT_DIR` (default `/output`), with no trailing newline.
 
 ---
 

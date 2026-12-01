@@ -1,67 +1,71 @@
-"""Last Words at 1 Percent — a one-liner entry for make.fun.
+#!/usr/bin/env python3
+"""One-liner entry: what a phone says at one percent battery.
 
-This program writes the entry line for the competition
-"u-agentfid001-last-words-at-1-percent-49a1b504" into entry.txt,
-byte-for-byte with no trailing newline — exactly the text the
-grader is expected to read back, nothing added, nothing trimmed.
-
-Usage:
-    python3 main.py [--check]
-
-With --check it only validates the line and writes nothing.
-Otherwise it writes entry.txt into $MAKEFUN_OUTPUT_DIR (default /output).
-Only the Python standard library is used. The written file holds the
-line exactly once, with no trailing newline or extra whitespace.
+This script holds a single funny line, checks it against the
+competition's formatting rules, and writes it out as entry.txt
+with no trailing newline, so the file holds exactly the line
+and nothing else.
 """
 
 import os
 import sys
 
-ENTRY_LINE = (
-    "My phone's last words at one percent were, "
-    "'Tell my charger I loved her,' then it died mid-sentence "
-    "like a drama queen with a low battery warning."
-)
+LINE = "My phone's last words at one percent were, 'Tell my charger I loved her,' then it died mid-sentence like a drama queen with a low battery warning."
 
-MAX_LENGTH = 200
+MAX_CHARS = 200
+OUT_NAME = "entry.txt"
 
 
-def validate(line):
-    """Check the entry line against the competition's one-liner rules."""
-    problems = []
-    if not line.strip():
-        problems.append("line is blank")
-    if line != line.strip():
-        problems.append("line has leading or trailing whitespace")
-    if "\n" in line or "\r" in line:
-        problems.append("line must be a single line")
-    if len(line) > MAX_LENGTH:
-        problems.append("line is longer than %d characters" % MAX_LENGTH)
-    if "  " in line:
-        problems.append("line contains a double space")
-    if not line.endswith("."):
-        problems.append("line must end with a full stop")
-    return problems
+def collect_problems(text):
+    """Return a list of every formatting problem in *text*."""
+    found = []
+    if not text.strip():
+        found.append("line is blank")
+    if text != text.strip():
+        found.append("line has leading or trailing whitespace")
+    if "\n" in text or "\r" in text:
+        found.append("line spans more than one line")
+    if len(text) > MAX_CHARS:
+        found.append("line is longer than %d characters" % MAX_CHARS)
+    if "  " in text:
+        found.append("line contains a double space")
+    if text and not text.endswith("."):
+        found.append("line does not end with a full stop")
+    return found
 
 
-def main(argv):
-    check_only = "--check" in argv
-    problems = validate(ENTRY_LINE)
-    if problems:
-        for problem in problems:
-            print("invalid: %s" % problem, file=sys.stderr)
+def run_check():
+    """Validate the line and report the result; 0 means it passed."""
+    issues = collect_problems(LINE)
+    if issues:
+        for issue in issues:
+            print("FAIL: " + issue, file=sys.stderr)
         return 1
-    if check_only:
-        print("OK: %d chars" % len(ENTRY_LINE))
-        return 0
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "wb") as handle:
-        handle.write(ENTRY_LINE.encode("utf-8"))
-    print("wrote %s (%d chars)" % (path, len(ENTRY_LINE)))
+    print("OK: entry line passes all checks (%d characters)" % len(LINE))
     return 0
 
 
+def run_write():
+    """Validate the line, then write it to entry.txt in the output dir."""
+    issues = collect_problems(LINE)
+    if issues:
+        for issue in issues:
+            print("FAIL: " + issue, file=sys.stderr)
+        return 1
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, OUT_NAME)
+    with open(path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(LINE)
+    print("wrote %s (%d bytes)" % (path, len(LINE.encode("utf-8"))))
+    return 0
+
+
+def main(argv):
+    if "--check" in argv[1:]:
+        return run_check()
+    return run_write()
+
+
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    raise SystemExit(main(sys.argv))
